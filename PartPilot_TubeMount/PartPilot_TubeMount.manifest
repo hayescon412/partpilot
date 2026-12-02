@@ -1,0 +1,8 @@
+{
+	"autodeskProduct": "Fusion",
+	"type": "script",
+	"author": "Hayes McNutt",
+	"description": {"": "PartPilot: describe a tube mount bracket in plain English and get a checked, parametric model."},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}
