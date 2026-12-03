@@ -249,10 +249,10 @@ def run(context):
                         setp(p, 'bottomHeight_offset', '-%.3f in' % o['through'], notes, 'tap depth')
             elif o['strategy'] == 'bore':
                 try:
-                    p.itemByName('circularFaceSelections').value.value = faces
+                    p.itemByName('circularFaces').value.value = faces
                 except:
                     notes.append('%s: pick the U-bolt holes in the Geometry tab by hand.' % o['name'])
-                setp(p, 'pitch', '%.3f in' % o['pitch'], notes, 'helical pitch')
+                setp(p, 'threadPitch', '%.4f in' % o['pitch'], notes, 'helical pitch')
                 setp(p, 'bottomHeight_offset', '-%.3f in' % o['through'], None)
             elif o['strategy'] == 'contour2d':
                 try:
@@ -270,7 +270,7 @@ def run(context):
                 setp(p, 'bottomHeight_offset', '-%.3f in' % o['through'], None)
                 setp(p, 'doMultipleDepths', 'true', notes, 'multiple depths')
                 setp(p, 'maximumStepdown', '%.4f in' % o['stepdown'], notes, 'stepdown')
-                if setp(p, 'doTabs', 'true', notes, 'tabs'):
+                if setp(p, 'group_tabs', 'true', notes, 'tabs'):
                     setp(p, 'tabShape', "'rectangular'", None)
                     setp(p, 'tabWidth', '%.3f in' % o['tab_w'], notes, 'tab width')
                     setp(p, 'tabHeight', '%.3f in' % o['tab_h'], notes, 'tab height')
@@ -320,6 +320,8 @@ def run(context):
                 nc_in.operations = op_list
                 program = cam.ncPrograms.add(nc_in)
                 program.postConfiguration = post
+                # the program number only sticks once the NC program exists
+                setp(program.parameters, 'nc_program_name', "'%d'" % pnum, notes, 'program number O%d' % pnum)
                 if tn == 3 and mdef['rigid_tap']:
                     try:
                         pp = program.postParameters

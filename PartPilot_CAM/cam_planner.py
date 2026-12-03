@@ -88,7 +88,7 @@ def plan(machine_key, material_key, thread, tap_drill, ubolt_hole, plate_t):
         dict(key='drill', strategy='drill', tool='drill', name='Drill tapped holes',
              cycle='chip-breaking', peck=round(min(2 * tap_drill, 0.1), 3), through=0.04, holes='tap'),
         dict(key='tap', strategy='drill', tool='tap', name='Tap %s' % thread,
-             cycle='tapping', through=0.06, holes='tap'),
+             cycle='tapping', through=0.20, holes='tap'),   # plug tap: ~3 threads of lead past the bottom
         dict(key='bore', strategy='bore', tool='endmill', name='Helical bore U-bolt holes',
              pitch=round(endmill_d * 0.15, 3), through=0.03, holes='ubolt'),
         dict(key='profile', strategy='contour2d', tool='endmill', name='Profile with tabs',
