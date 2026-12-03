@@ -229,6 +229,8 @@ def run(context):
             setp(p, 'tool_feedCutting', '%.2f in/min' % td['feed'], notes, o['name'] + ' feed')
             setp(p, 'tool_feedPlunge', '%.2f in/min' % td.get('plunge', td['feed']), None)
             setp(p, 'tool_coolant', "'flood'", None)
+            if o['tool'] == 'endmill':
+                setp(p, 'tool_rampAngle', '3 deg', notes, o['name'] + ' ramp angle')   # 0 = no limit = near plunge
 
             if o['strategy'] == 'drill':
                 setp(p, 'cycleType', "'%s'" % o['cycle'], notes, o['name'] + ' cycle')
